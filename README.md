@@ -151,7 +151,7 @@ Was sich dadurch ändert:
 * **Kopien:** Kopier-Tests gegen `zeigernetz-demo`, `zugwahl-lernen-demo` und die Vorlage, übersprungen, wenn die Quelle fehlt; die Konstantendateien führen dieselben Namen und Werte wie die Quellen (`test_copies.py`).
 * **Messreihe:** Form, Kosten, Monotonie, Raster, ein Ausschnitt als Band neu gerechnet (`test_band.py`); jede Zahl dieser README in `test_claims.py`; der Export in `test_export.py`.
 * **Oberfläche:** AppTest-Rauchtest (jedes Schnellstart-Szenario, Knopf der aktiven Suche), Layout (Schnellstart oben, fester Kopf, aktives Szenario hervorgehoben, jede Änderung eines Reglers hebt die Markierung auf), Worst-Case am Reglermaximum, Footer, Laufzeit-Importe (`test_app.py`, `test_layout.py`, `test_worstcase.py`, `test_footer.py`, `test_runtime_imports.py`).
-* **Tests:** 293 Tests in 22 Dateien, 200 bis 240 Sekunden (zwei Läufe, je nach Last des Rechners) mit einem Prozess und ohne xdist (Entwicklungsrechner, Messung dieser README, nicht im Test); größte Einzeltests: Reglermaximum der App 9,5 s, Läufe je Schnellstart-Szenario 3 bis 6 s.
+* **Tests:** 298 Tests in 22 Dateien, 200 bis 240 Sekunden (zwei Läufe, je nach Last des Rechners) mit einem Prozess und ohne xdist (Entwicklungsrechner, Messung dieser README, nicht im Test); größte Einzeltests: Reglermaximum der App 9,5 s, Läufe je Schnellstart-Szenario 3 bis 6 s.
 
 ## Dateistruktur
 

@@ -18,7 +18,11 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 import numpy as np
 import streamlit as st
 
+# ruff: noqa: E402  (die Hilfsimporte stehen absichtlich hinter dem ersten Aufruf von modul_frisch)
 import modul_frisch
+
+modul_frisch.aktualisieren(__file__)      # vor den Hilfsimporten: nach einem Update neu laden, bevor einzelne Namen importiert werden
+
 import rbe_band as BD
 import rbe_befunde as BF
 import rbe_budget as B
@@ -34,7 +38,7 @@ import rbe_stats as ST
 import rbe_texts as TX
 import rbe_visualization as VIS
 
-modul_frisch.aktualisieren(__file__)
+modul_frisch.aktualisieren(__file__)      # zweiter Aufruf: Stand der eben erst geladenen Hilfsmodule merken
 
 st.set_page_config(page_title="Mehr Rechnen beim Einsatz – Sebastian Hanisch", layout="wide")
 
