@@ -50,8 +50,9 @@ Konstruktion kostet nie 1, sondern n (n − 1) / 2 = {V.zahl(KK)} bei n = {N} (d
 je {B.O_JE_DELTA} (Annahme, nur auf Zehnerpotenzen belastbar). Eine Tour des Zeigernetzes kostet {V.zahl(B.o_zeiger(N, 1))} (Kodierer {V.zahl(B.o_kodierer(N))} einmal je Instanz, Dekodierer
 {V.zahl(B.o_dekodierer(N))} je Tour), eine des Merkmalsnetzes {V.zahl(B.o_merkmal(N, 1))}, eine Nächster-Nachbar-Tour {V.zahl(B.o_nn(N))}.
 
-**Leserichtung.** K begünstigt das Netz, weil eine Netz-Bewertung viel mehr Rechenarbeit ist als ein Delta (der Wechselkurs steht in Frage 1). O benachteiligt es, weil die {B.O_JE_DELTA}
-Operationen je Delta eine Schätzung sind. „Das Netz verliert“ gilt hier nur, wenn es schon in K verliert; „das Netz gewinnt“ nur, wenn es auch in O gewinnt.
+**Leserichtung.** K begünstigt das Netz, weil eine Netz-Bewertung viel mehr Rechenarbeit ist als ein Delta (der Wechselkurs steht in Frage 1). In O schneidet das Netz schlechter ab, weil jede
+Multiplikation und Addition seiner Matrixprodukte einzeln zählt, ein Delta der Suche aber nur {B.O_JE_DELTA} Operationen; diese {B.O_JE_DELTA} sind eine Schätzung, darum zeigt Frage 6, ab welchem Wert sich die Antwort
+dreht. „Das Netz verliert“ gilt hier nur, wenn es schon in K verliert; „das Netz gewinnt“ nur, wenn es auch in O gewinnt.
 
 **Training** ist ein dritter Posten und steht nicht in K und O: beide Netze wurden einmal mit 960 000 Touren trainiert (Zeigernetz 8 000 Schritte × 120 Touren, Merkmalsnetz 3 750 Schritte
 × 256 Touren). Das Netz verteilt diese Kosten auf alle späteren Instanzen. **Zeit** (Sekunden) ist kein Befund dieser Demo.
@@ -123,7 +124,7 @@ Das Netz ist gegen Verschieben, Drehen, Spiegeln und Skalieren der Koordinaten i
 **Verfahren des Einsatzes.** Greedy: $a_t=\arg\max_j\pi_\theta$. Sampling: $a_t\sim\pi_\theta$ (Temperatur 1), $k$ unabhängige Touren, die kürzeste zählt. Mehrfachstart: Greedy ab jeder Startstadt
 $s\in S$, die kürzeste zählt. Strahlsuche der Breite $B$:
 $$\mathcal H_{t+1}=\operatorname{top}_B\Bigl\{(h\!\cdot\! j,\ \ell_h+\log\pi_\theta(j\mid c_h,V_h,s))\ :\ h\in\mathcal H_t,\ j\in V_h\Bigr\},\qquad \mathcal H_1=\{(s,0)\}$$
-Ergebnis ist die kürzeste der $B$ Endhypothesen (nicht die wahrscheinlichste). Aktive Suche (Bello u. a. 2016): je Schritt $k$ Touren $t^{(i)}\sim P_\theta$ auf **einer** Instanz,
+Ergebnis ist die kürzeste der $B$ Endhypothesen (nicht die wahrscheinlichste). Aktive Suche (in Anlehnung an Bello u. a. 2016; dort ist der Referenzwert ein gleitendes Mittel und die Eingabe wird gemischt, beides fehlt hier): je Schritt $k$ Touren $t^{(i)}\sim P_\theta$ auf **einer** Instanz,
 Referenzwert $\bar L=\frac1k\sum_i L(t^{(i)})$:
 $$\hat g=\frac1k\sum_{i=1}^{k}\bigl(L(t^{(i)})-\bar L\bigr)\,\nabla_\theta\log P_\theta(t^{(i)}),\qquad \theta\leftarrow\operatorname{Adam}(\theta,\hat g)$$
 Ergebnis ist die kürzeste Tour aller bisherigen Schritte; dass sie besser ist als Sampling mit derselben Tourzahl, ist nicht zugesichert, sondern gemessen. Erwartungswert:
@@ -169,7 +170,7 @@ $w$ ist die Zahl Deltas, die eine Netz-Bewertung kostet; $B^\star(g)$ das kleins
 | $Z$, $M$ | Zugauswertungen, Prüfrunde |
 | $c_\Delta$, $w$, $c^\star$ | Operationen je Delta, Wechselkurs, Schwellenwert |
 
-**Quellen (nur gelesene Stufen):** Vinyals u. a. 2015: Zeigernetz, Strahlsuche über gültige Touren. Bello u. a. 2016: Zeigernetz mit Verstärkungslernen, Active Search, Budget in Lösungen je
+**Quellen (nur gelesene Stufen):** Vinyals u. a. 2015: Zeigernetz, Strahlsuche über gültige Touren (dort ist die wahrscheinlichste Folge gesucht, hier zählt die kürzeste). Bello u. a. 2016: Zeigernetz mit Verstärkungslernen, Active Search, Budget in Lösungen je
 Instanz. Kool u. a. 2019: Aufmerksamkeitsmodell, Sampling von 1 280 Touren. Kwon u. a. 2020 (POMO): Mehrfachstart aus allen Startstädten und ×8-Augmentierung beim Einsatz. Joshi u. a. 2021: ein
 nicht gelerntes Einfügeverfahren schlägt gelernte Modelle bei TSP200 im Budget. Dass Mehrfachstart, Sampling und Strahlsuche mit mehr Rechnen besser werden, ist Stand der Literatur; neu ist
 nur die Zählung in K und O nebeneinander am selben Netz.

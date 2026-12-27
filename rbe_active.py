@@ -1,7 +1,8 @@
-"""Aktive Suche (Active Search, Bello u. a. 2016): das Zeigernetz wird beim Einsatz auf **einer** Instanz weitertrainiert.
+"""Aktive Suche (Active Search, in Anlehnung an Bello u. a. 2016): das Zeigernetz wird beim Einsatz auf **einer** Instanz weitertrainiert.
 
 Je Schritt werden k Touren aus dem Netz gezogen (ab Stadt 0, Temperatur 1), der Referenzwert ist das Mittel der k Längen, ein Adam-Schritt entgegen dem REINFORCE-Gradienten
-verändert alle Gewichte des Netzes. Ergebnis ist die kürzeste Tour aller bisher gezogenen Touren. Der Vergleich ist das Sampling mit derselben Zahl Touren aus dem unveränderten
+verändert alle Gewichte des Netzes. Bello u. a. nehmen als Referenzwert einen gleitenden Mittelwert und mischen die Reihenfolge der Eingabe; beides fehlt hier.
+Ergebnis ist die kürzeste Tour aller bisher gezogenen Touren. Der Vergleich ist das Sampling mit derselben Zahl Touren aus dem unveränderten
 Anfangsmodell. Der Rückwärtspass (`rbe_net.loss_and_grad` bzw. `rbe_train.reinforce_step`) ist der des Trainings (Gradienten-Check in den Tests).
 
 Nur das Zeigernetz: das Merkmalsnetz K hat in der Quelle keinen Rückwärtspass für die Konstruktion in dieser Demo (nicht gemessen)."""

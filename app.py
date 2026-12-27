@@ -267,6 +267,12 @@ if not hand:
     cmp1 = ST.compare(z_netz["gap"], z_nn["gap"])
     art, text = V.verdict_eine_tour(cmp1["v"], cmp1["lo"], cmp1["hi"], cmp1["m"], netz, z_netz["K"], z_netz["O"], z_nn["O"])
     getattr(st, art)(text)
+    if band is not None:
+        fv = BF.farthest_vergleich(band)
+        st.markdown(f"**Gegen ein gutes Einfügeverfahren:** Farthest Insertion (ohne Netz) hat in der eingefrorenen Messung ({fv['instanzen']} Instanzen) eine Lücke von {V.de(fv['gap'])} %. Gegen beide Netze mit einer und "
+                    f"mit zwei Touren (Mehrfachstart, Sampling, Strahlsuche) liegt es in {fv['vorn']} von {fv['gesamt']} Vergleichen vorn (mindestens 0,25 Prozentpunkte, 95-%-Intervall ohne 0). Es zählt hier wie jede "
+                    f"Konstruktion {V.zahl(fv['K'])} K und {V.zahl(fv['O'])} O; zählt man jede geprüfte Einfügestelle und jeden Kandidaten für den nächsten Ort einzeln, sind es {V.zahl(fv['K_einzeln'])} K, "
+                    f"noch unter den {V.zahl(2 * B.k_konstruktion(C.DEFAULT_N))} K von zwei Netz-Touren im Mehrfachstart oder Sampling.")
 
     # ------------------------------------------------------------------------------------------------------------ Frage 2
     st.markdown("---")
@@ -414,7 +420,7 @@ if not hand:
     # ------------------------------------------------------------------------------------------------------------ Frage 5
     st.markdown("---")
     st.subheader(f"🔬 {TX.KERNFRAGEN[4]}")
-    st.caption("Regler: Gewichts-Zufalls-Seed, Schritte, Touren je Schritt, Lernrate, Instanzen der aktiven Suche. Nur das Zeigernetz: alle seine Gewichte werden je Schritt auf der Instanz verändert (Bello u. a. 2016). Vergleich: Sampling mit gleich vielen Touren aus dem Anfangsmodell.")
+    st.caption("Regler: Gewichts-Zufalls-Seed, Schritte, Touren je Schritt, Lernrate, Instanzen der aktiven Suche. Nur das Zeigernetz: alle seine Gewichte werden je Schritt auf der Instanz verändert (in Anlehnung an Bello u. a. 2016: dort ist der Referenzwert ein gleitendes Mittel und die Eingabe wird gemischt, hier ist es das Mittel des Schritts ohne Mischen). Vergleich: Sampling mit gleich vielen Touren aus dem Anfangsmodell.")
     wunsch_touren = schritte * touren
     m5 = max(1, min(aktiv_inst, C.RECHENGRENZE_TOUREN // wunsch_touren))
     seeds5 = seeds_all[:m5]

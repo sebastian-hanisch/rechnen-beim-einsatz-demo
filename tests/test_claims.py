@@ -317,3 +317,14 @@ def test_strahl_und_handbeispiel_zahlen_der_readme():
     steht("1 387 K, nicht 1 520")
     assert B.K0.m_verschiedene_zuege(20) == 1850
     steht("1 850")
+
+
+def test_farthest_insertion_liegt_vor_beiden_netzen():
+    import rbe_befunde as BF
+    fv = BF.farthest_vergleich(BAND)
+    assert (fv["vorn"], fv["gesamt"], fv["instanzen"]) == (12, 12, 300)
+    assert (round(fv["gap"], 2), fv["K"], fv["O"], fv["K_einzeln"]) == (2.56, 190, 1600, 379)
+    assert round(float(np.mean(BD.neustart_gap_bei(380, BAND))), 2) == 5.83 and fv["gap"] < 5.83
+    assert fv["K_einzeln"] < 2 * B.k_konstruktion(20)
+    for satz in ("2,56 % über dem Optimum", "12 von 12 Vergleichen", "379 K", "(5,83 %)"):
+        assert satz in README

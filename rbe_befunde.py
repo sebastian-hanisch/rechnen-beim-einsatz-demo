@@ -54,6 +54,24 @@ def je_konstruktion_besser_als_sampling(band: dict, netz: str) -> tuple[int, int
     return sum(1 for _, a, b in zeilen if a < b), len(zeilen), zeilen
 
 
+def farthest_vergleich(band: dict) -> dict:
+    """Farthest Insertion (ohne Netz) gegen beide Netze mit einer und mit zwei Touren (Mehrfachstart, Sampling, Strahlsuche): in wie vielen dieser Vergleiche liegt es belegt vorn?
+
+    `K_einzeln`: K, wenn man jede geprüfte Einfügestelle und jeden Kandidaten für den nächsten Ort einzeln zählt (gezählt wird sonst wie jede Konstruktion mit n (n - 1) / 2)."""
+    fi = BD.klass_zeile("fi", None, band)
+    zeilen = []
+    for netz in ("zeiger", "merkmal"):
+        for verfahren in ("mehrfach", "sampling", "strahl"):
+            for k in (1, 2):
+                g = BD.je_instanz(BD.netz_zeile(netz, verfahren, k, band)["gap"])
+                cm = vergleich(g, fi["gap"])
+                zeilen.append((netz, verfahren, k, float(np.mean(g)), V.klasse_paar(cm["v"], cm["lo"], cm["hi"])))
+    n = 20
+    k_einzeln = (n - 1) + sum((n - s) + s for s in range(2, n))       # erster zweiter Ort, dann je Schritt Kandidaten und Einfügestellen
+    return {"gap": BD.mittel(fi["gap"]), "K": fi["K"], "O": fi["O"], "K_einzeln": k_einzeln, "zeilen": zeilen, "vorn": sum(1 for z in zeilen if z[4] == "b_vorn"), "gesamt": len(zeilen),
+            "instanzen": len(fi["gap"])}
+
+
 # ---------------------------------------------------------------------------------------------------------------- Frage 3
 def kreuzung_zeilen(band: dict, netz: str, verfahren: str, c: float = B.O_JE_DELTA) -> tuple[list, list]:
     """(Zeilen in K, Zeilen in O) für `verdict_kreuzung`: (Budget, d, lo, hi) mit d = Lücke(Netz) - Lücke(Neustart-Suche) bei gleichem Budget; in O ist das Budget der Suche O / c Deltas.
